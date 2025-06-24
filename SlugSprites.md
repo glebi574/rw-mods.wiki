@@ -80,7 +80,7 @@ SlugSprites supports plenty of features to customize appearance of your custom s
 In it:
 * `CustomScugName` - name of your custom slugcat(same as `SlugcatStats.Name`), basically the one, you define in SlugBase, as id.
 * `atlases` - name of folder inside `slugsprites`, containing atlases for your slugcat.
-* `body`(and other groups) - feature you want to modify.
+* `body`(and other groups) - feature you want to modify. You don't have to list all these features yourself. You only need ones you'll actually use and have sprites for.
 * `order` - order in which sprites in group are layered. `0` to replace original sprite.
 * `sprite` - base name of your sprite(without suffix). For example, default name for face is `CustomFaceA0`, but you specify `CustomFace`.
 * `colorIndex` - index of custom color to be used to color additional(`order` isn't `0`) sprites. For example, `0` is body color, `1` is eye color and next indexes are colors, you've specified in slugbase configuration for slugcat.
