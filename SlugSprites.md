@@ -1,4 +1,3 @@
-# SlugSprites
 SlugSprites supports plenty of features to customize appearance of your custom scug. As of now it depends on SlugBase for custom colors, so only custom slugcats are supported.
 
 ## Getting started
