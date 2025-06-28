@@ -1,8 +1,37 @@
 API of SlugSprites(at least part of it, that I wasn't too lazy to document).
 ## Events
-You can use these to simplify hooks to related methods. They will be called after SlugSprites' own hooks to these methods. Otherwise only difference is that `DrawSprites` and `InitiateSprites` hooks are inside IL hook to properly implement required features.
-* `OnInitCachedSpriteNames`
-* `OnInitiateSprites`
-* `OnDrawSprites`
-* `OnAddToContainer`
-* `OnApplyPalette`
+Use these, when working with your custom sprites - they return `SlugcatSprites` instance of slgucat, that is being drawn. They are called after SlugSprites' own hooks to these methods.
+* `OnInitCachedSpriteNames` - caches animated sprite names for base sprites(`FaceStunned` and `FaceDead` can still be set by the game).
+* `OnInitiateSprites` - initiates sprites, tail, if custom one is used and other required custom data.
+* `OnDrawSprites` - draws sprites and updates their animation.
+* `OnAddToContainer` - manages layering.
+* `OnApplyPalette` - colors sprites.
+## Using API
+In case you need to use API, add your method, to event you need in `OnEnable` or other initiating method:
+```c#
+slugsprites.Plugin.OnInitCachedSpriteNames += Plugin_OnInitCachedSpriteNames;
+```
+where `Plugin_OnInitCachedSpriteNames` is(method can be automatically generated in vs by pressing TAB after `+=`):
+```c#
+public void Plugin_OnInitCachedSpriteNames(PlayerGraphics self, SlugcatSprites sprites)
+{
+  // To only update your slugcat, which you'd want in most cases
+  if (sprites?.owner != yourCustomScugStatsName)
+    return;
+  // Your code ...
+}
+```
+## Common features
+Some methods and fields you'll most likely use.  
+
+**`SlugSpriteData`** `List<SlugSpriteData>.GetSprite(string)` - returns sprite with given base name from list.  
+
+**`SlugSpriteData`** `List<SlugSpriteData>.GetSpriteFull(string)` - returns sprite with given base or default name from list.  
+
+**`int`** `SlugcatSprites.firstSpriteIndex` - index of first additional sprite.  
+
+**`SlugcatStats.Name`** `SlugcatSprites.owner` - name of slugcat, to which these sprites belong.  
+
+**`SlugSpriteData`** `SlugcatSprites.Base*` - according base sprite.  
+
+**`List<SlugSpriteData>`** `SlugcatSprites.Custom*` - according list with additional sprites.  
