@@ -22,16 +22,20 @@ public void Plugin_OnInitCachedSpriteNames(PlayerGraphics self, SlugcatSprites s
 }
 ```
 ## Common features
-Some methods and fields you'll most likely use.  
+Some fields and methods you'll most likely use.  
+
+**`int`** `SlugcatSprites.firstSpriteIndex` - index of first additional sprite.  
+
+**`int`** `SlugSpriteData.realIndex` - index of managed sprite in `sLeaser.sprites`.  
+
+**`int`** `SlugSpriteData.groupIndex` - index of base sprite in `sLeaser.sprites`. It's set to `10` for sprites of `other` group, but they don't have actual base sprite.  
 
 **`SlugSpriteData`** `List<SlugSpriteData>.GetSprite(string)` - returns sprite with given base name from list.  
 
 **`SlugSpriteData`** `List<SlugSpriteData>.GetSpriteFull(string)` - returns sprite with given base or default name from list.  
 
-**`int`** `SlugcatSprites.firstSpriteIndex` - index of first additional sprite.  
-
 **`SlugcatStats.Name`** `SlugcatSprites.owner` - name of slugcat, to which these sprites belong.  
 
-**`SlugSpriteData`** `SlugcatSprites.Base*` - according base sprite.  
+**`SlugSpriteData`** `SlugcatSprites.Base*` - according base sprite. Will be `null` if no replacement for base sprite was defined.  
 
-**`List<SlugSpriteData>`** `SlugcatSprites.Custom*` - according list with additional sprites.  
+**`List<SlugSpriteData>`** `SlugcatSprites.Custom*` - according list with additional sprites. Will be `null` if no additional sprites were defined.  
