@@ -1,7 +1,22 @@
 This is a list of all features, you can use to set up sprites and customize looks of your slugcat.
 ## Slugcat features
 * `atlases`(required) - name of folder inside `slugsprites`, containing atlases for your slugcat.
+```json
+"atlases": "myscug"
+```
 * `tailLength`, `tailWideness`, `tailRoundness` - tail parameters, which function same as DMS ones.
+```json
+"tailLength": 6
+```
+* `colorSets` - array with 4 arrays(for each slugcat) with colors for each feature. Only used in specific cases in multiplayer, when colors can't be customized(jolly AUTO coloring and arena).
+```json
+"colorSets": [
+  ["222222", "6a6a6a", "1100a2", "fafafa"],
+  ["222222", "6a6a6a", "ffd000", "ffff97"],
+  ["222222", "6a6a6a", "ff3c2b", "ff958c"],
+  ["222222", "6a6a6a", "00ff50", "96ffb7"]
+]
+```
 ### Supported body parts
 * `body` -> `Body`
 * `hips` -> `Hips`
@@ -21,11 +36,15 @@ You can use these features in each sprite you define.
 * * `BodyA` -> `Body`
 * * `TailTexture` -> `TailTexture`
 * * `FaceA0` -> `Face`
-* `order`(important) - defines layering and function of that sprite. If not defined, set to `1`. If `0`, replaces original sprite. If bigger than `0`, it will be placed in front of original sprite and other sprites in the same group in order, relative to other sprites' order. Similarly, if lower than `0`, it'll be place behind original sprite in order, relative to other sprites.
-* * Defining sprite in group `other` with order `0` won't do anything.
+* `order`(important) - defines layering and function of that sprite. If not defined, set to `1`.
+* * If `0`, replaces original sprite.
+* * If bigger than `0`, it will be placed in front of original sprite and other sprites in the same group in order, relative to other sprites' order. Similarly, if lower than `0`, it'll be place behind original sprite in order, relative to other sprites.
+* * Defining sprite in group `other` with order `0` won't do anything and throw.
 * * Defining multiple sprites in group with order `0` will only save the last one.
 * `colorIndex` - used to specify index of custom color, which will be used to color sprite.
-* * If order is `0`, it won't do anything.
+* * If `colorIndex` isn't specified or `-1`, game will color it however it wants.
+* * If `colorIndex` is `0`, it won't do anything.
+* `defaultColor` - only used, when color at given index doesn't exist, which shouldn't happen. If not specified, white color is used instead.
 * `anchorX` - x offset in tiles.
 * `anchorY` - y offset in tiles.
 * `scaleX` - x scale.
