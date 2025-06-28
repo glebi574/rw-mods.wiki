@@ -24,7 +24,7 @@ public void Plugin_OnInitCachedSpriteNames(PlayerGraphics self, SlugcatSprites s
 ## Common features
 Some fields and methods you'll most likely use.  
 
-**`int`** `SlugcatSprites.firstSpriteIndex` - index of first additional sprite.  
+**`int`** `SlugcatSprites.firstSpriteIndex` - index of first additional sprite in `sLeaser.sprites`.  
 
 **`int`** `SlugSpriteData.realIndex` - index of managed sprite in `sLeaser.sprites`.  
 
