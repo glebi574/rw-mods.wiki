@@ -3,7 +3,7 @@ SlugSprites supports plenty of features to customize appearance of your custom s
 If your sprites have multiple colors and you want all colors to be properly customizable, you should:  
 1. Divide your sprite images into multiple, only containing 1 color(with shades of that color, if you have them) you want to customize(can be easily done with paint.net's magic wand tool).
 2. Convert your sprite images to white shade, so color can be customized. I've made a tool for that specifically: [convert-to-white-shade](https://github.com/glebi574/convert-to-white-shade).
-3. Duplicate your atlases, according to sprite images you've created and change sprite(not image) names in them to be unique, while keeping suffixes, if original ones had them(like `A`, `0`, `B0`, `Dead`, `Stunned`).  
+3. Duplicate your atlases, according to sprite images you've created and change sprite(not image) names in them to be unique, while keeping suffixes in the end, if original ones had them(like `A`, `0`, `B0`, `Dead`, `Stunned`).  
 
 If your sprites don't have any additional colors and you want all colors to be properly customizable, you only need to white shade them, if they aren't white shaded yet(see paragraph `2` above).  
 
