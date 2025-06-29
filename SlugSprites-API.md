@@ -2,10 +2,15 @@ API of SlugSprites(at least part of it, that I wasn't too lazy to document).
 ## Events
 Use these, when working with your custom sprites - they return `SlugcatSprites` instance of slgucat, that is being drawn. They are called after SlugSprites' own hooks to these methods.
 * `OnInitCachedSpriteNames` - caches animated sprite names for base sprites(`FaceStunned` and `FaceDead` can still be set by the game, so, if you're using API, keep that in mind).
+* * You can use it to cache your own sprite names, if you're animating something manually.
 * `OnInitiateSprites` - initiates sprites, tail, if custom one is used and other required custom data.
+* * You can use it to initiate something(called every time player is created or enters new room).
 * `OnDrawSprites` - draws sprites and updates their animation.
+* * You can use it to update sprites each tick(including dynamic color change).
 * `OnAddToContainer` - manages layering.
+* * You can use it to change layering(`order` feature pretty much does everything you need though).
 * `OnApplyPalette` - colors sprites.
+* * You can use it to apply room palette and change colors once(it's also called in specific cases, such as hypothermia).
 ## Using API
 In case you need to use API, add your method, to event you need in `OnEnable` or other initiating method:
 ```c#
