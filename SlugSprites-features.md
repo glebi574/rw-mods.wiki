@@ -8,7 +8,7 @@ This is a list of all features, you can use to set up sprites and customize look
 ```json
 "tailLength": 6
 ```
-* `colorSets` - array with 4 arrays(for each slugcat) with colors for each feature. Only used in specific cases in multiplayer, when colors can't be customized(jolly AUTO coloring and arena).
+* `colorSets` - array with 4 arrays(for each slugcat) with colors for each feature. Only used in specific cases in multiplayer, when colors can't be customized(jolly AUTO coloring and arena, latter can be done with SlugBase, but will be replaced by this feature).
 ```json
 "colorSets": [
   ["222222", "6a6a6a", "1100a2", "fafafa"],
