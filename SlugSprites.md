@@ -10,6 +10,7 @@ If your sprites don't have any additional colors and you want all colors to be p
 DMS skins will work with SlugSprites. You only need to add config and, if you want, do any of the above.
 
 ## Getting started
+### Sprites
 1. Create folder `slugsprites` in your mod folder.  
 ![image](https://github.com/user-attachments/assets/49fdec0f-008b-485e-8bc7-f2e4adbf319f)  
 2. In that folder create `.json` file with configuration and put your folder with atlases there. File names don't matter.  
@@ -95,3 +96,46 @@ In it:
 * `colorIndex` - index of custom color to be used to color additional(`order` isn't `0`) sprites. For example, `0` is body color, `1` is eye color and next indexes are colors, you've specified in slugbase configuration for slugcat.
 
 See [SlugSprites Features](https://github.com/glebi574/rw-mods/wiki/SlugSprites-features) to learn about all the features.
+### Animations
+1. Create folder `animations` in `slugsprites` folder.  
+![image](https://github.com/user-attachments/assets/bd997bcb-d034-43ea-9ea3-602a3de0dc28)
+2. In that folder create `.json` file, which will store your animations.  
+![image](https://github.com/user-attachments/assets/7d631f8c-8759-414c-a21a-0fb35009c88b)
+3. Use the following configuration as an example
+```json
+{
+  "CustomAnimationName": {
+    "type": "Color",
+    "subtype": "RandomPulse",
+    "delay": 7,
+    "delayMultiplier": 1.2,
+    "chanceRange": 280,
+    "colorModifiers": [
+      ["HSV1", 0, 0.5, 2.2],
+      ["HSV1", 0, 3, 0.7],
+      ["HSV1", 0, 0.8, 1.6],
+      ["HSV1", 0, 4, 0.7]
+    ]
+  },
+  "CustomAnimation2": {
+    "type": "Color",
+    "subtype": "Wave",
+    "transitionSpeed": 0.01,
+    "randomOffset": true,
+    "colorModifiers": [
+      ["HSV1", 0, 0.5, 2],
+    ]
+  }
+}
+```
+In it:
+* `CustomAnimationName` and `CustomAnimation2` - names of your animations. You will use them to apply to your sprites.
+* `type` - type of your animation. It determines behaviour and some parameters, you can customize. Other mods can add their own animation types.  
+
+Other parameters are specific to animation and tweak different parameters.  
+See (link) to learn about all features animations have.  
+
+To apply your animation, add this to each sprite, you want to be animated with it:
+```json
+"animations": ["CustomAnimationName"]
+```
