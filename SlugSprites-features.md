@@ -41,14 +41,17 @@ You can use these features in each sprite you define.
 * * If bigger than `0`, it will be placed in front of original sprite and other sprites in the same group in order, relative to other sprites' order. Similarly, if lower than `0`, it'll be place behind original sprite in order, relative to other sprites.
 * * Defining sprite in group `other` with order `0` won't do anything and throw.
 * * Defining multiple sprites in group with order `0` will only save the last one.
+* `animations` - used to assign animations to sprite. Assign only 1 animation of each type - all of them are processed, but only last animation of each type matters(it may also lead to unexpected behaviour... will restrict that later).
+```json
+"animations": ["YourCustomAnimationName"]
+```
 * `colorIndex` - used to specify index of custom color, which will be used to color sprite.
-* * If `colorIndex` isn't specified or `-1`, game will color it however it wants.
+* * If `colorIndex` isn't specified or `-1`, game will color it however it wants(usually body color).
 * * If `colorIndex` is `0`, it won't do anything.
-* ~~`defaultColor` - only used, when color at given index doesn't exist, which shouldn't happen. If not specified, white color is used instead.~~ (will be removed)
 * `anchorX` - x offset in tiles.
 * `anchorY` - y offset in tiles.
 * `scaleX` - x scale.
 * `scaleY` - y scale.
 * `rotation` - rotation.  
 
-Offsets and scales are mostly useful for `other` group, as most of these values for other sprites will be changed by the game. They also don't do anything for tail.
+Offsets and scales are applied on top of ones, assigned by the game. They also don't do anything for tail.
