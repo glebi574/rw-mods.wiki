@@ -133,7 +133,7 @@ In it:
 * `type` - type of your animation. It determines behaviour and some parameters, you can customize. Other mods can add their own animation types.  
 
 Other parameters are specific to animation and tweak different parameters.  
-See (link) to learn about all features animations have.  
+See [SlugSprites Animations](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Animations) to learn about all features animations have.  
 
 To apply your animation, add this to each sprite, you want to be animated with it:
 ```json
