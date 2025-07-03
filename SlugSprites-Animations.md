@@ -15,7 +15,7 @@ Animation, specified by `type` having value `Color`.
     ["HSV1", 0, 4, 0.7]
   ]
 ```
-Each color modifier is a list of 4 elements. First element is type of color modifiers, next 3 elements are used by color modifier to create new color, based on previous one(base color for the first color modifier). This creates animation, consisting of `N` color points, where `N` is amount of color modifiers.
+Each color modifier is a list of 4 elements. First element is type of color modifier, next 3 elements are used by color modifier to create new color, based on previous one(base color for the first color modifier is base sprite color). This creates animation, consisting of `N` color points, where `N` is amount of color modifiers.
 ### Color Modifiers
 This is a list of available color modifier types and what they do.
 * `HSV1` - modifies color, based on its HSV version.
