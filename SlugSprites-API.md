@@ -1,16 +1,18 @@
 API of SlugSprites(at least part of it, that I wasn't too lazy to document).
 ## Events
 Use these, when working with your custom sprites - they return `SlugcatSprites` instance of slgucat, that is being drawn. They are called after SlugSprites' own hooks to these methods.
-* `OnInitCachedSpriteNames` - caches animated sprite names for base sprites(`FaceStunned` and `FaceDead` can still be set by the game, so, if you're using API, keep that in mind).
+* `Plugin.OnInitCachedSpriteNames` - caches animated sprite names for base sprites(`FaceStunned` and `FaceDead` can still be set by the game, so, if you're using API, keep that in mind).
 * * You can use it to cache your own sprite names, if you're animating something manually.
-* `OnInitiateSprites` - initiates sprites, tail, if custom one is used and other required custom data.
+* `Plugin.OnInitiateSprites` - initiates sprites, tail, if custom one is used and other required custom data.
 * * You can use it to initiate something(called every time player is created or enters new room).
-* `OnDrawSprites` - draws sprites and updates their animation.
+* `Plugin.OnDrawSprites` - draws sprites and updates their animation.
 * * You can use it to update sprites each tick(including dynamic color change).
-* `OnAddToContainer` - manages layering.
+* `Plugin.OnAddToContainer` - manages layering.
 * * You can use it to change layering(`order` feature pretty much does everything you need though).
-* `OnApplyPalette` - colors sprites.
+* `Plugin.OnApplyPalette` - colors sprites.
 * * You can use it to apply room palette and change colors once(it's also called in specific cases, such as hypothermia).
+* `AnimationHandler.OnInitiate` - initiates custom `ExtEnum` types for animations.
+* * You can use it to initiates custom `ExtEnum` types for your custom animation types.
 ## Using API
 In case you need to use API, add your method, to event you need in `OnEnable` or other initiating method:
 ```c#
@@ -34,7 +36,7 @@ Following API allows to add custom animation types and subtypes.
 3. Implement required fields of base abstract class.
 * If you're adding new animation type, call `CopyBase(newAnimation)` in your `Clone` method, or some properties won't be properly copied.
 * `Apply` is called once for color modifiers in `AnimationColor.Initiate`, use it to create color, based on previous one.
-* `Initiate` is called once for animations in `InitiateSprites`, use it to initiate custom values, that depend on initiated sprites.
+* `Initiate` is called once for animations and some subtypes in `InitiateSprites`, use it to initiate custom values, that depend on initiated sprites.
 * `Update` is called in `DrawSprites`, use it to process your animation.
 4. Define class, inheriting `ExtEnum<YourTypeClass>`, which will store enums with types of your animations.
 5. Add you initiation method to `AnimationHandler.OnInitiate` to store your animation types/subtypes, so animation handler can find them.  
