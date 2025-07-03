@@ -39,14 +39,15 @@ You can use these features in each sprite you define.
 * `order`(important) - defines layering and function of that sprite. If not defined, set to `1`.
 * * If `0`, replaces original sprite.
 * * If bigger than `0`, it will be placed in front of original sprite and other sprites in the same group in order, relative to other sprites' order. Similarly, if lower than `0`, it'll be place behind original sprite in order, relative to other sprites.
-* * Defining sprite in group `other` with order `0` won't do anything and throw.
+* * You can't define sprites in group `other` with `order` `0`.
 * * Defining multiple sprites in group with order `0` will only save the last one.
-* `animations` - used to assign animations to sprite. Assign only 1 animation of each type - all of them are processed, but only last animation of each type matters(it may also lead to unexpected behaviour... will restrict that later).
+* `animations` - used to assign animations to sprite.
+* * Assign only 1 animation of each type - all of them are processed, but only last animation of each type matters(it may also lead to unexpected behaviour... will restrict that later).
+* * You can't assign animation to sprites with `order` `0`.
 ```json
 "animations": ["YourCustomAnimationName"]
 ```
 * `colorIndex` - used to specify index of custom color, which will be used to color sprite.
-* * If `colorIndex` is `0`, it won't do anything.
 * `anchorX` - x offset in tiles.
 * `anchorY` - y offset in tiles.
 * `scaleX` - x scale.
