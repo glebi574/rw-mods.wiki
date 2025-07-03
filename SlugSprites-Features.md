@@ -46,7 +46,6 @@ You can use these features in each sprite you define.
 "animations": ["YourCustomAnimationName"]
 ```
 * `colorIndex` - used to specify index of custom color, which will be used to color sprite.
-* * If `colorIndex` isn't specified or `-1`, game will color it however it wants(usually body color).
 * * If `colorIndex` is `0`, it won't do anything.
 * `anchorX` - x offset in tiles.
 * `anchorY` - y offset in tiles.
