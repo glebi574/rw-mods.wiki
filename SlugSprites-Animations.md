@@ -15,10 +15,11 @@ Animation, specified by `type` having value `Color`.
     ["HSV1", 0, 4, 0.7]
   ]
 ```
-Each color modifier is a list of 4 elements. First element is type of color modifiers, next 3 elements are used by color modifier to create new color, based on previous one(base color for the first color modifier). This creates animation, consisting of `N + 1` color points, where `N` is amount of color modifiers.
+Each color modifier is a list of 4 elements. First element is type of color modifiers, next 3 elements are used by color modifier to create new color, based on previous one(base color for the first color modifier). This creates animation, consisting of `N` color points, where `N` is amount of color modifiers.
 ### Color Modifiers
 This is a list of available color modifier types and what they do.
 * `HSV1` - modifies color, based on its HSV version.
+* `HSVB` - same as `HSV1`, but base color is always base sprite color.
 > `[0]` - hue offset. Cycled.  
 > `[1]` - saturation multiplier. Capped.  
 > `[2]` - value multiplier. Capped.  
@@ -33,7 +34,9 @@ Randomly pulses. Each pulse starts the animation and plays it till the last poin
 ### Wave
 Smoothly transitions between animation points.
 * `transitionSpeed` - rate at which animation is progressed from `0` to `1`. There are `40` ticks each second, so `transitionSpeed` of 0.025 will switch to next animation point in 1 second. By default `0.01`.
-* `randomOffset` - if `true`, randomizes starting transition point of each animated sprite. Otherwise all sprites with that animation will transition at the same time. By default `false`.
+* `transitionOffset` - each animation will start with at this transition level. By default `0`.
+* `equalOffset` - if `true`, default transition will increase for each subsequent sprite with that animation by `1 / N`.
+* `randomOffset` - if `true`, randomizes starting transition point of each animated sprite. Otherwise all sprites with that animation will transition at the same time. Overrides any other kind of default offset. By default `false`.
 ## Position animations
 Animation, specified by `type` having value `Pos`.  
 
