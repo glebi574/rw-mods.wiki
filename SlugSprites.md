@@ -12,7 +12,7 @@ DMS skins will work with SlugSprites. You only need to add config and, if you wa
 ## Important
 * Use sprite names that are not generic - if someone else named their sprite the same, Rain World would only be able to load first occurrence of sprite with that name.
 * You can troubleshoot your sprites via `LogOutput.log` - most issues and their possible fixes, are logged there.
-* You can configure hot loading to not restart the game every time you change something.
+* You can configure hot loading in mod's remix menu to not restart the game every time you change something.
 
 ## Getting started
 ### Sprites
