@@ -1,6 +1,6 @@
 API of SlugSprites(at least part of it, that I wasn't too lazy to document).
 ## Events
-Use these, when working with your custom sprites - they return `SlugcatSprites` instance of slgucat, that is being drawn. They are called after SlugSprites' own hooks to these methods.
+Use these, when working with your custom sprites - they return `SlugcatSprites` instance of slugcat, that is being drawn. They are called after SlugSprites' own hooks to these methods.
 * `Plugin.OnInitCachedSpriteNames` - caches animated sprite names for base sprites(`FaceStunned` and `FaceDead` can still be set by the game, so, if you're using API, keep that in mind).
 * * You can use it to cache your own sprite names, if you're animating something manually.
 * `Plugin.OnInitiateSprites` - initiates sprites, tail, if custom one is used and other required custom data.
