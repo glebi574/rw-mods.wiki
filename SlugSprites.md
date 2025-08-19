@@ -101,6 +101,13 @@ In it:
 * `colorIndex` - index of custom color to be used to color additional(`order` isn't `0`) sprites. For example, `0` is body color, `1` is eye color and next indexes are colors, you've specified in slugbase configuration for slugcat.
 
 See [SlugSprites Features](https://github.com/glebi574/rw-mods/wiki/SlugSprites-features) to learn about all the features.
+
+### Meshes
+TBD
+```json
+"mesh": "tailDefault"
+```
+
 ### Animations
 1. Create folder `animations` in `slugsprites` folder.  
 ![image](https://github.com/user-attachments/assets/bd997bcb-d034-43ea-9ea3-602a3de0dc28)
