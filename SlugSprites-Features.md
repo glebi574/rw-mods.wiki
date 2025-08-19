@@ -17,6 +17,23 @@ This is a list of all features, you can use to set up sprites and customize look
   ["222222", "6a6a6a", "00ff50", "96ffb7"]
 ]
 ```
+* `partOrders` - array with body part names, describing in which order to draw sprites. If not specified, default rain world order is used. If not full(12 elements, as described below), order of unspecified parts may be unpredictable.
+```json
+"partOrders": [
+  "tail",
+  "legs",
+  "body",
+  "hips",
+  "arm1",
+  "arm2",
+  "head",
+  "face",
+  "terrainHand1",
+  "terrainHand2",
+  "pixel",
+  "other"
+],
+```
 ### Supported body parts
 * `body` -> `Body`
 * `hips` -> `Hips`
