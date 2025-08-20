@@ -1,4 +1,21 @@
-API of SlugSprites(at least part of it, that I wasn't too lazy to document).
+API of SlugSprites(at least part of it, that I wasn't too lazy to document). Most features you should use are already described in xml documentation though.
+## Using API
+Even if config isn't enough, most things can already be implemented via existing features, such as [animations](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Animation-API) and [meshes](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Meshes). I'd recommend using them, as they're already sprite specific(which simplifies processing) and generalized, allowing them to be used by anyone for any sprite.  
+
+But in case you need to use API, add your method, to event you need in `OnEnable` or other initiating method:
+```c#
+slugsprites.Plugin.OnInitCachedSpriteNames += Plugin_OnInitCachedSpriteNames;
+```
+where `Plugin_OnInitCachedSpriteNames` is(method can be automatically generated in vs by pressing TAB after `+=`):
+```c#
+public void Plugin_OnInitCachedSpriteNames(PlayerGraphics self, SlugcatSprites sprites)
+{
+  // To only update your slugcat, which you'd want in most cases
+  if (sprites?.owner != yourCustomScugStatsName)
+    return;
+  // Your code ...
+}
+```
 ## Events
 Use these, when working with your custom sprites - they return `SlugcatSprites` instance for slugcat, that is being drawn. They are called after SlugSprites' own hooks to these methods.
 * `Plugin.OnInitCachedSpriteNames` - caches animated sprite names for base sprites(`FaceStunned` and `FaceDead` can still be set by the game, so, if you're using API, keep that in mind).
@@ -13,21 +30,6 @@ Use these, when working with your custom sprites - they return `SlugcatSprites` 
 * * You can use it to apply room palette and change colors once(it's also called in specific cases, such as hypothermia).
 * `AnimationHandler.OnInitiate` - initiates custom `ExtEnum` types for animations.
 * * You can use it to initiates custom `ExtEnum` types for your custom animation types.
-## Using API
-In case you need to use API, add your method, to event you need in `OnEnable` or other initiating method:
-```c#
-slugsprites.Plugin.OnInitCachedSpriteNames += Plugin_OnInitCachedSpriteNames;
-```
-where `Plugin_OnInitCachedSpriteNames` is(method can be automatically generated in vs by pressing TAB after `+=`):
-```c#
-public void Plugin_OnInitCachedSpriteNames(PlayerGraphics self, SlugcatSprites sprites)
-{
-  // To only update your slugcat, which you'd want in most cases
-  if (sprites?.owner != yourCustomScugStatsName)
-    return;
-  // Your code ...
-}
-```
 ## Common features
 Some fields and methods you'll most likely use. Most fields you should use are already described in xml documentation.  
 
