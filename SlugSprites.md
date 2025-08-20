@@ -13,7 +13,7 @@ Usage of SlugBase is suggested at least for its custom color selectors. If you'r
   * [Sprites](#sprites)
   * [Meshes](#meshes)
   * [Animations](#animations)
-* [Wiki links](#wiki-links)
+* [Wiki links](#links)
 
 ## Converting sprites & compatibility
 If your sprites have multiple colors and you want all colors to be properly customizable, you should:  
