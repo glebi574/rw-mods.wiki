@@ -35,7 +35,7 @@ In it:
 
 All available features are listed below.  
 
-4. Define method with `CustomMesh.UpdateHandler(PlayerGraphics self, RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam, float timeStacker, Vector2 camPos, SlugcatSprites sprites, SlugSpriteData updatedSprite)` signature, updating your mesh. This method will be called on each `DrawSprites` call.
+4. Define method handler with `CustomMesh.UpdateHandler` signature, that will update your mesh. This method will be called on each `DrawSprites` call.
 ```c#
 public static void MyMeshHandler(PlayerGraphics self, RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam, float timeStacker, Vector2 camPos, SlugcatSprites sprites, SlugSpriteData updatedSprite)
 {
@@ -61,3 +61,13 @@ public void RainWorld_OnModsInit(On.RainWorld.orig_OnModsInit orig, RainWorld se
 }
 ```
 6. If everything was done properly, your mesh will be loaded successfully. Most possible issues are logged in `LogOutput.log`. If you get the issue, mentioning mesh lacking handler, make sure you're subscribing your method to event before SlugSprites calls its `PostModsInit` initializer.
+
+## Mesh features
+Features you can use in any mesh.
+* `triangles`(required) - array with triangles(index sets), used to define mesh. Each triangle mush have 3 indexes.
+* `mapUV` - if `true`, uv map of the mesh will be created. By default `false`.
+* `compatibleAsOther` - if `false`, mesh can't be assigned to sprites of `other` group. Useful if your mesh depends on base sprite. By default `true`.
+* `originX` - x origin offset in pixels.
+* `originY` - y origin offset in pixels.  
+
+Origins are used to define proper origin of your mesh for rotation, as its origin[origin origin] is defined by position of base body sprite.
