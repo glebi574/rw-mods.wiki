@@ -28,22 +28,8 @@ public void Plugin_OnInitCachedSpriteNames(PlayerGraphics self, SlugcatSprites s
   // Your code ...
 }
 ```
-## Animation API
-Following API allows to add custom animation types and subtypes.  
-
-1. Define class, inheriting `Animation` if you want to add new animation type or, similarly, any subtype if you want to add subtype for some animation type.
-2. Make constructor, which processes custom fields if you add any customizable settings.
-3. Implement required fields of base abstract class.
-* If you're adding new animation type, call `CopyBase(newAnimation)` in your `Clone` method, or some properties won't be properly copied.
-* `Apply` is called once for color modifiers in `AnimationColor.Initiate`, use it to create color, based on previous one.
-* `Initiate` is called once for animations and some subtypes in `InitiateSprites`, use it to initiate custom values, that depend on initiated sprites.
-* `Update` is called in `DrawSprites`, use it to process your animation.
-4. Define class, inheriting `ExtEnum<YourTypeClass>`, which will store enums with types of your animations.
-5. Add you initiation method to `AnimationHandler.OnInitiate` to store your animation types/subtypes, so animation handler can find them.  
-
-See [AnimationHandler.cs](https://github.com/glebi574/rw-mods/blob/main/slugsprites/AnimationHandler.cs) as an example.
 ## Common features
-Some fields and methods you'll most likely use.  
+Some fields and methods you'll most likely use. Most of fields, you should use are already described in xml documentation.  
 
 **`int`** `SlugcatSprites.firstSpriteIndex` - index of first additional sprite in `sLeaser.sprites`.  
 
