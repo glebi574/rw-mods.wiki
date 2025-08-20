@@ -2,6 +2,20 @@ SlugSprites supports plenty of features to customize appearance of your custom s
 
 Usage of SlugBase is suggested at least for its custom color selectors. If you're not using SlugBase, custom colors should still be applied properly, but you'd have to add custom color selectors yourself. SlugSprites doesn't require SlugBase to work and you can test you configurations even on the base game scugs.  
 
+## Important
+* Use sprite names that are not generic - if someone else named their sprite the same, Rain World would only be able to load first occurrence of sprite with that name.
+* You can troubleshoot your sprites via `LogOutput.log` - most issues and their possible fixes, are logged there.
+* You can configure hot loading in mod's remix menu to not restart the game every time you change something. It'd allow you to dynamically change any sprites, atlases and configs, managed by SlugSprites.
+
+## Table of Contents
+* [Converting sprites & compatibility](#converting-sprites--compatibility)
+* [Getting started](#getting-started)
+  * [Sprites](#sprites)
+  * [Meshes](#meshes)
+  * [Animations](#animations)
+* [Wiki links](#wiki-links)
+
+## Converting sprites & compatibility
 If your sprites have multiple colors and you want all colors to be properly customizable, you should:  
 1. Divide your sprite images into multiple, only containing 1 color(with shades of that color, if you have them) you want to customize(can be easily done with tool, like paint.net's magic wand).
 2. Convert your sprite images to white shade, so color can be customized. I've made a tool for that specifically: [convert-to-white-shade](https://github.com/glebi574/convert-to-white-shade).
@@ -10,11 +24,6 @@ If your sprites have multiple colors and you want all colors to be properly cust
 If your sprites don't have any additional colors and you want all colors to be properly customizable, you only need to white shade them, if they aren't white shaded yet(see paragraph `2` above).  
 
 DMS skins will work with SlugSprites. You only need to add config and, if you want, do any of the above.
-
-## Important
-* Use sprite names that are not generic - if someone else named their sprite the same, Rain World would only be able to load first occurrence of sprite with that name.
-* You can troubleshoot your sprites via `LogOutput.log` - most issues and their possible fixes, are logged there.
-* You can configure hot loading in mod's remix menu to not restart the game every time you change something. It'd allow you to dynamically change any sprites, atlases and configs, managed by slugsprites.
 
 ## Getting started
 ### Sprites
@@ -173,3 +182,9 @@ To apply your animation, add following property to the sprite:
 ```json
 "animations": ["CustomAnimationName"]
 ```
+## Wiki links
+* [SlugSprites Features](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Features) - list of all available features, you can use, when defining sprites.
+* [SlugSprites Animations](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Animations) - list of all features, available in animations.
+* [SlugSprites Meshes](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Meshes) - tutorial on how to define new mesh types.
+* [SlugSprites API](https://github.com/glebi574/rw-mods/wiki/SlugSprites-API) - general information about API.
+* [SlugSprites Animation API](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Animation-API) - tutorial on how to define new animation types.
