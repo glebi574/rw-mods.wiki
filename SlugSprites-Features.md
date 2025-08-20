@@ -50,22 +50,22 @@ This is a list of all features, you can use to set up sprites and customize look
 ## Sprite features
 Features, you can use in (almost) any sprite you define.
 * `sprite`(required) - specifies base name of the sprite, that will be used. That means name of the sprite without suffix, like:
-* * `BodyA` -> `Body`
-* * `TailTexture` -> `TailTexture`
-* * `FaceA0` -> `Face`
+  * `BodyA` -> `Body`
+  * `TailTexture` -> `TailTexture`
+  * `FaceA0` -> `Face`
 * `order`(important) - defines layering and function of that sprite. If not defined, set to `0`.
-* * If `0`, replaces original sprite.
-* * If bigger than `0`, it will be placed in front of original sprite and other sprites in the same group in order, relative to other sprites' order. Similarly, if lower than `0`, it'll be place behind original sprite in order, relative to other sprites.
-* * You can't define sprites in group `other` with `order` `0`.
-* * Defining multiple sprites in group with order `0` will only save the last one.
+  * If `0`, replaces original sprite.
+  * If bigger than `0`, it will be placed in front of original sprite and other sprites in the same group in order, relative to other sprites' order. Similarly, if lower than `0`, it'll be place behind original sprite in order, relative to other sprites.
+  * You can't define sprites in group `other` with `order` `0`.
+  * Defining multiple sprites in group with order `0` will only save the last one.
 * `mesh` - used to assign mesh to sprite.
-* * Can't assign mesh to sprites with order `0`.
-* * By default custom tails are assigned `tailDefault` mesh.
+  * Can't assign mesh to sprites with order `0`.
+  * By default custom tails are assigned `tailDefault` mesh.
 ```json
 "mesh": "tailDefault"
 ```
 * `animations` - used to assign animations to sprite.
-* * Assign only 1 animation of each type - all of them are processed, but only last animation of each type matters(it may also lead to unexpected behavior).
+  * Assign only 1 animation of each type - all of them are processed, but only last animation of each type matters(it may also lead to unexpected behavior).
 ```json
 "animations": ["YourCustomAnimationName"]
 ```
