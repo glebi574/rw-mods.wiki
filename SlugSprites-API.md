@@ -19,17 +19,17 @@ public void Plugin_OnInitCachedSpriteNames(PlayerGraphics self, SlugcatSprites s
 ## Events
 Use these, when working with your custom sprites - they return `SlugcatSprites` instance for slugcat, that is being drawn. They are called after SlugSprites' own hooks to these methods.
 * `Plugin.OnInitCachedSpriteNames` - caches animated sprite names for base sprites(`FaceStunned` and `FaceDead` can still be set by the game, so, if you're using API, keep that in mind).
-* * You can use it to cache your own sprite names, if you're animating something manually.
+  * You can use it to cache your own sprite names, if you're animating something manually.
 * `Plugin.OnInitiateSprites` - initiates sprites, tail, if custom one is used and other required custom data.
-* * You can use it to initiate something(called every time player is created or enters new room).
+  * You can use it to initiate something(called every time player is created or enters new room).
 * `Plugin.OnDrawSprites` - draws sprites and updates their animation.
-* * You can use it to update sprites each tick(including dynamic color change).
+  * You can use it to update sprites each tick(including dynamic color change).
 * `Plugin.OnAddToContainer` - manages layering.
-* * You can use it to change layering(`order` feature pretty much does everything you need though).
+  * You can use it to change layering(`order` feature pretty much does everything you need though).
 * `Plugin.OnApplyPalette` - colors sprites.
-* * You can use it to apply room palette and change colors once(it's also called in specific cases, such as hypothermia).
+  * You can use it to apply room palette and change colors once(it's also called in specific cases, such as hypothermia).
 * `AnimationHandler.OnInitiate` - initiates custom `ExtEnum` types for animations.
-* * You can use it to initiates custom `ExtEnum` types for your custom animation types.
+  * You can use it to initiates custom `ExtEnum` types for your custom animation types.
 ## Common features
 Some fields and methods you'll most likely use. Most fields you should use are already described in xml documentation.  
 
