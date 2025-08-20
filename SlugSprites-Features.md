@@ -46,7 +46,7 @@ This is a list of all features, you can use to set up sprites and customize look
 * `pixel` -> `pixel`
 * `other` -> `body`*  
 
-All these body parts, except `other`, function and are animated the same way, original sprites do. `other` is attached to body, but only its position and rotations are synchronized.
+*All these body parts, except `other`, function and are animated the same way, original sprites do. `other` is attached to body, but only its position and rotation are synchronized.
 ## Sprite features
 Features, you can use in (almost) any sprite you define.
 * `sprite`(required) - specifies base name of the sprite, that will be used. That means name of the sprite without suffix, like:
