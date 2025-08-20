@@ -13,7 +13,7 @@ Usage of SlugBase is suggested at least for its custom color selectors. If you'r
   * [Sprites](#sprites)
   * [Meshes](#meshes)
   * [Animations](#animations)
-* [Wiki links](#wiki-links)
+* [Wiki links](#links)
 
 ## Converting sprites & compatibility
 If your sprites have multiple colors and you want all colors to be properly customizable, you should:  
@@ -183,6 +183,7 @@ To apply your animation, add following property to the sprite:
 "animations": ["CustomAnimationName"]
 ```
 
+<a id="links"></a>
 ## Wiki links
 * [SlugSprites Features](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Features) - list of all available features, you can use, when defining sprites.
 * [SlugSprites Animations](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Animations) - list of all features, available in animations.
