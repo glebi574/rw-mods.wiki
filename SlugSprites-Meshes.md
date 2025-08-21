@@ -67,7 +67,10 @@ Features you can use in any mesh.
 * `triangles`(required) - array with triangles(index sets), used to define mesh. Each triangle mush have 3 indexes.
 * `mapUV` - if `true`, uv map of the mesh will be created. By default `false`.
 * `compatibleAsOther` - if `false`, mesh can't be assigned to sprites of `other` group. Useful if your mesh depends on base sprite. By default `true`.
-* `originX` - x origin offset in pixels.
-* `originY` - y origin offset in pixels.  
+* `rotateOrigin` - if `true`, origin vector will be rotated by current rotation of body sprite. By default `false`.
+* `firstVertexAsOrigin` - if `true`, base origin position would be first vertex of the mesh. By default `false`.
+* `fv2AsOrigin` - if `true`, base origin position would be average of first 2 vertexes. By default `false`.
+* `originX` - x origin offset in pixels. By default `0`.
+* `originY` - y origin offset in pixels. By default `0`.  
 
-Origins are used to define proper origin of your mesh for rotation, as its origin[origin origin] is defined by position of base body sprite.
+Origin vector is used to define proper origin of your mesh for rotation, as its base origin by default is position of base body sprite. Other origin modes may also help you achieve proper rotation.
