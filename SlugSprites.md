@@ -8,22 +8,13 @@ Usage of SlugBase is suggested at least for its custom color selectors. If you'r
 * You can configure hot loading in mod's remix menu to not restart the game every time you change something. It'd allow you to dynamically change any sprites, atlases and configs, managed by SlugSprites.
 
 ## Table of Contents
-* [Converting sprites & compatibility](#converting-sprites--compatibility)
 * [Getting started](#getting-started)
   * [Sprites](#sprites)
   * [Meshes](#meshes)
   * [Animations](#animations)
+* [Feature summary](#feature-summary)
+* [Converting sprites & compatibility](#converting-sprites--compatibility)
 * [Wiki links](#links)
-
-## Converting sprites & compatibility
-If your sprites have multiple colors and you want all colors to be properly customizable, you should:  
-1. Divide your sprite images into multiple, only containing 1 color(with shades of that color, if you have them) you want to customize(can be easily done with tool, like paint.net's magic wand).
-2. Convert your sprite images to white shade, so color can be customized. I've made a tool for that specifically: [convert-to-white-shade](https://github.com/glebi574/convert-to-white-shade).
-3. Duplicate your atlases, according to sprite images you've created and change sprite(not image) names in them to be unique, while keeping suffixes in the end, if original ones had them(like `A`, `0`, `B0`, `Dead`, `Stunned`). If you're using working DMS skin, all atlases should already be correct.  
-
-If your sprites don't have any additional colors and you want all colors to be properly customizable, you only need to white shade them, if they aren't white shaded yet(see paragraph `2` above).  
-
-DMS skins will work with SlugSprites. You only need to add config and, if you want, do any of the above.
 
 ## Getting started
 ### Sprites
@@ -182,6 +173,26 @@ To apply your animation, add following property to the sprite:
 ```json
 "animations": ["CustomAnimationName"]
 ```
+
+## Feature summary
+<table>
+  <tr><th align="center">Comparer</th><th align="center">Sprites</th><th align="center">Meshes</th><th align="center">Animations</th><th align="center">Animation types</th></tr>
+  <tr><td align="center">Definition</td><td align="center">-</td><td align="center">Require code.<br>Customizable</td><td align="center">No code.<br>Customizable<br>(features are defined by type)</td><td align="center">Require code.<br>Not customizable</td></tr>
+  <tr><td align="center">Usage</td><td align="center">Very customizable</td><td align="center">Assigned.<br>Uses sprite properties</td><td align="center">Only assigned</td><td align="center">Only assigned</td></tr>
+  <tr><td align="center">Features</td><td align="center">Customizable color.<br>Any matrix transformations</td><td align="center">Any dynamic sprite change<br>defined by mesh.<br>Any matrix transformations</td><td align="center">Any dynamic sprite change<br>defined by animation.</td><td align="center">Determines behavior and<br>features of animation</td></tr>
+  <tr><td align="center">Reusability</td><td align="center">Config specific</td><td align="center">Reusable</td><td align="center">Reusable</td><td align="center">Reusable</td></tr>
+  <tr><td align="center">Code complexity</td><td align="center">-</td><td align="center">Simple</td><td align="center">-</td><td align="center">A bit less simple</td></tr>
+</table>
+
+## Converting sprites & compatibility
+If your sprites have multiple colors and you want all colors to be properly customizable, you should:  
+1. Divide your sprite images into multiple, only containing 1 color(with shades of that color, if you have them) you want to customize(can be easily done with tool, like paint.net's magic wand).
+2. Convert your sprite images to white shade, so color can be customized. I've made a tool for that specifically: [convert-to-white-shade](https://github.com/glebi574/convert-to-white-shade).
+3. Duplicate your atlases, according to sprite images you've created and change sprite(not image) names in them to be unique, while keeping suffixes in the end, if original ones had them(like `A`, `0`, `B0`, `Dead`, `Stunned`). If you're using working DMS skin, all atlases should already be correct.  
+
+If your sprites don't have any additional colors and you want all colors to be properly customizable, you only need to white shade them, if they aren't white shaded yet(see paragraph `2` above).  
+
+DMS skins will work with SlugSprites. You only need to add config and, if you want, do any of the above.  
 
 <a id="links"></a>
 ## Wiki links
