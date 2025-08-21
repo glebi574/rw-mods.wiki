@@ -201,3 +201,4 @@ DMS skins will work with SlugSprites. You only need to add config and, if you wa
 * [SlugSprites Meshes](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Meshes) - tutorial on how to define new mesh types.
 * [SlugSprites API](https://github.com/glebi574/rw-mods/wiki/SlugSprites-API) - general information about API.
 * [SlugSprites Animation API](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Animation-API) - tutorial on how to define new animation types.
+* [SlugSprites Examples](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Examples) - example SlugSprites configurations.
