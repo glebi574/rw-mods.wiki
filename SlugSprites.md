@@ -145,6 +145,7 @@ Animations are typed features, that can be added to any sprite via config to app
     "delayMultiplier": 1.2,
     "chanceRange": 280,
     "colorModifiers": [
+      ["HSV1", 0, 1, 1],
       ["HSV1", 0, 0.5, 2.2],
       ["HSV1", 0, 3, 0.7],
       ["HSV1", 0, 0.8, 1.6],
@@ -157,6 +158,7 @@ Animations are typed features, that can be added to any sprite via config to app
     "transitionSpeed": 0.01,
     "randomOffset": true,
     "colorModifiers": [
+      ["HSV1", 0, 1, 1],
       ["HSV1", 0, 0.5, 2],
     ]
   }
