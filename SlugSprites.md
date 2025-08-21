@@ -1,3 +1,7 @@
+<img width="247" height="139" alt="thumbnail" src="https://github.com/user-attachments/assets/a4975f84-ef89-43c8-bf55-f97652fafccf" />
+
+[Steam workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3507791307)
+
 SlugSprites supports plenty of features to customize appearance of your custom scug. Some of its features are modular, meaning someone else can define or code new features using existing API, which you'd be able to use without any code by simply adding dependency.  
 
 Usage of SlugBase is suggested at least for its custom color selectors. If you're not using SlugBase, custom colors should still be applied properly, but you'd have to add custom color selectors yourself. SlugSprites doesn't require SlugBase to work and you can test you configurations even on the base game scugs.  
@@ -120,6 +124,8 @@ In it:
 See [SlugSprites Features](https://github.com/glebi574/rw-mods/wiki/SlugSprites-features) to learn about all the features.
 
 ### Meshes
+![slugsprites-preview1](https://github.com/user-attachments/assets/6dab5fb6-e73e-4ce3-b99f-16b1235911c9)
+
 Meshes are defined features, that can de assigned to any non-base sprite. Sprites with assigned mesh would gain unique behavior, defined by that mesh. Meshes require code to add and are less customizable via config than animations, but are easier to code and more flexible. By default all custom tails have assigned default tail mesh.  
 
 See [SlugSprites Meshes](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Meshes) to learn how to add them.
@@ -130,6 +136,8 @@ To assign mesh to your sprite, simply add following property with the name of th
 ```
 
 ### Animations
+![slugsprites-preview2](https://github.com/user-attachments/assets/60ba8816-d393-4918-9b79-b096d387e6fa)
+
 Animations are typed features, that can be added to any sprite via config to apply specific behavior to that sprite. Animations themselves also don't require any code.
 1. Create folder `animations` in `slugsprites` folder.  
 ![image](https://github.com/user-attachments/assets/bd997bcb-d034-43ea-9ea3-602a3de0dc28)
@@ -204,3 +212,5 @@ DMS skins will work with SlugSprites. You only need to add config and, if you wa
 * [SlugSprites API](https://github.com/glebi574/rw-mods/wiki/SlugSprites-API) - general information about API.
 * [SlugSprites Animation API](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Animation-API) - tutorial on how to define new animation types.
 * [SlugSprites Examples](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Examples) - example SlugSprites configurations.
+
+![slugsprites-preview3](https://github.com/user-attachments/assets/6c23dfe5-8fce-4fa3-b923-e29274ba0c30)
