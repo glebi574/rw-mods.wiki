@@ -58,6 +58,7 @@ Features, you can use in (almost) any sprite you define.
   * If bigger than `0`, it will be placed in front of original sprite and other sprites in the same group in order, relative to other sprites' order. Similarly, if lower than `0`, it'll be place behind original sprite in order, relative to other sprites.
   * You can't define sprites in group `other` with `order` `0`.
   * Defining multiple sprites in group with order `0` will only save the last one.
+* `isAsymmetric` - if `true`, `Left*` and `Right*` versions of sprites will be used instead, similarly to how it works in DMS. Can only be applied to `head`, `arm`, `terrainHand` and `face`.
 * `mesh` - used to assign mesh to sprite.
   * Can't assign mesh to sprites with order `0`.
   * By default custom tails are assigned `tailDefault` mesh.
