@@ -18,6 +18,8 @@ Animation, specified by `type` having value `Color`.
 Each color modifier is a list of 4 elements. First element is type of color modifier, next 3 elements are used by color modifier to create new color, based on previous one(base color for the first color modifier is base sprite color). This creates animation, consisting of `N` color points, where `N` is amount of color modifiers.
 ### Color Modifiers
 This is a list of available color modifier types and what they do.
+* `HSL1` - modifies color, based on its HSL version.
+* `HSLB` - same as `HSL1`, but base color is always base sprite color.
 * `HSV1` - modifies color, based on its HSV version.
 * `HSVB` - same as `HSV1`, but base color is always base sprite color.
 > `[0]` - hue offset. Cycled.  
