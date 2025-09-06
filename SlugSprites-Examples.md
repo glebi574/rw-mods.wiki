@@ -286,7 +286,7 @@ Using `0`, `0.33`, `0.33` hue offset set allows you to create full rainbow cycle
 
 Uses hsl instead of hsv modifiers, so colors are correct in specific cases.
 ### Sprites
-```
+```json
 {
   "Slugpup": {
     "tailLength": 6,
