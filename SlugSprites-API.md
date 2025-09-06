@@ -18,7 +18,7 @@ public void Plugin_OnInitCachedSpriteNames(PlayerGraphics self, SlugcatSprites s
 ```
 ## Events
 Use these, when working with your custom sprites - they return `SlugcatSprites` instance for slugcat, that is being drawn. They are called after SlugSprites' own hooks to these methods.
-* `Plugin.OnInitCachedSpriteNames` - caches animated sprite names for base sprites(`FaceStunned` and `FaceDead` can still be set by the game, so, if you're using API, keep that in mind).
+* `Plugin.OnInitCachedSpriteNames` - caches animated sprite names for base sprites(some sprites are set manually by the game, and SlugSprites pretty much relies on original sprite names, so modifying that cache or changing base sprites manually[unless done properly] will break stuff).
   * You can use it to cache your own sprite names, if you're animating something manually.
 * `Plugin.OnInitiateSprites` - initiates sprites, tail, if custom one is used and other required custom data.
   * You can use it to initiate something(called every time player is created or enters new room).
