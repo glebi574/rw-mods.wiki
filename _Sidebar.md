@@ -1,5 +1,5 @@
 ### [Home](https://github.com/glebi574/rw-mods/wiki)
-[gelbi's Silly Lib](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib)
+[gelbi's Silly Lib](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib)  
 [SlugSprites](https://github.com/glebi574/rw-mods/wiki/SlugSprites)
 * [SlugSprites Features](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Features)
 * [SlugSprites Animations](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Animations)
