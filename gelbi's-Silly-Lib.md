@@ -13,7 +13,76 @@ Remix menu also allows to:
 Additionally, `customLogs/gslLog.txt` is produced, which contains mod list(with information about source and plugins and assemblies it defines), messages from gsl and errors with timestamp and source(if applicable).  
 
 This page describes how to use some general features as well as more complex one. Most of other simpler code is only described via xml documentation (and most edge cases - in comments in original code).
-## General features
 ### Changelogs
-For changelog of your mod to be available in the game, add `changelog.txt` in the directory of your mod. It'd be inserted as a plain text.
+For changelog of your mod to be available in the game, add `changelog.txt` in the directory of your mod and it'd be inserted as a plain text. You don't have to make gsl a requirement, but changelog will be available in game only if gsl is enabled.
 <img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/d7240323-67ef-4bf5-a32d-984df9ae214d" />
+
+### Versioning features
+gsl introduces multiple features, which allow to track method changes on updates, make hooks rely on base methods staying same, etc. For now these features can only be accessed via code.  
+* `AssemblyMap.Diff` allows to create `diff` file with all changes to methods, limited by defined parameters.
+* `AssemblyMap.CompareMethod` allows to know state of the definition in comparison of 1 version to another(but generally you wouldn't need to use it directly).
+* `FindChangesForHooks` allows to log base methods of hooks that has changed on updates.  
+
+`VersionSpecific` class implements methods, that simplify version specific hooks. To use this feature invoke `VersionSpecific.Update` with required rules and use either of the following:
+* `VersionSpecific.new*` - contains most definitions, so generally it should be enough.
+* `VersionSpecific.New` - should work for any hook, but requires expression that instantiates hook.
+* If neither of previous options work for you, you can use `VersionSpecific.CompareMethod` directly and decide whether to apply hook based on its result.
+
+### SavedDataManager
+gsl implements `SavedDataManager`, which generalizes saving and loading data at any stage. This class can be used directly, but to simplify management, abstract classes `BaseSavedDataHandler` and `BaseOIBinder` were created. Following is an example usage:  
+* Create class that inherits `BaseSavedDataHandler`:
+```c#
+public class ExampleHandler : BaseSavedDataHandler
+{
+  public ExampleHandler(string filename) : base(filename) { }
+
+  public ExampleHandler(string[] nestedFolders, string filename) : base(nestedFolders, filename) { }
+
+  public override void BaseLoad()
+  {
+    // additional logic - for example, parsing variables
+  }
+}
+```
+When instantiated, data would be read from assigned save file, written to `data` field and your `BaseLoad` method will be invoked. If you don't need custom logic and will work with data directly, you can rely on `SimpleSavedDataHandler` instead.
+* Instantiate your handler or `SimpleSavedDataHandler` and store it:
+```c#
+exampleHandler = new(["author"], "examplemod");
+```
+At this point you can access data via `data` field, update it via `Read()`(generally you don't need to do that after instantiation) and save data via `Write()`. To simplifying parsing you can use methods implemented by `Converter.Extensions`.
+* Previous steps are enough to manage general data at any point. `BaseOIBinder` allows to bind your saved data handler to option interface in order to automate saving and loading data. To achieve that create class that inherits `BaseOIBinder`, where first generic argument has type of your saved data manager and second generic argument - type of your option interface:
+```c#
+public class ExampleOIBinder : BaseOIBinder<ExampleHandler, PluginInterface>(manager, oi)
+{
+  public override void RemixLoad(Dictionary<string, object> data)
+  {
+    BaseLoad(data);
+    // update values in option interface from `data`
+  }
+
+  public override void RemixSave()
+  {
+    // assign values in `data` from option interface
+    Write();
+  }
+}
+```
+`RemixLoad` provides data loaded from assigned file after remix loads mod's remix settings. It's required that `BaseLoad` is invoked - it assign latest data to respective field and invokes `BaseLoad` implemented in `ExampleHandler`. After that you can update values in option interface with values from `data` or variables you've parsed in your `BaseLoad`.
+`RemixSave` is invoked after remix saves settings of your mod. In it you can retrieve values from option interface after user interacted with it and save them to `data`. It's required that `Write` is called after that, as otherwise data won't be saved and values in option interface will be overridden next time it's loaded.  
+* Now you only need to instantiate your option interface binder and it would automatically synchronize data saved in assigned file and values stored in option interface:
+```c#
+pluginInterface = new();
+MachineConnector.SetRegisteredOI(Plugin.PLUGIN_GUID, pluginInterface);
+new ExampleOIBinder(exampleHandler, pluginInterface);
+```
+Examples:  
+[GSLSettings](https://github.com/glebi574/rw-mods/blob/2201d88b3e3d96534fa328f2d7ff523ebd6e8fe8/gelbi-silly-lib/preloader%5Bseparate%5D/settings.cs#L27) - [GSLOIBinder](https://github.com/glebi574/rw-mods/blob/2201d88b3e3d96534fa328f2d7ff523ebd6e8fe8/gelbi-silly-lib/main.cs#L140)  
+[RemixSettings](https://github.com/glebi574/rw-mods/blob/2201d88b3e3d96534fa328f2d7ff523ebd6e8fe8/loading-screen/main.cs#L86) - [OIBinder](https://github.com/glebi574/rw-mods/blob/2201d88b3e3d96534fa328f2d7ff523ebd6e8fe8/loading-screen/main.cs#L431)
+
+### Structures
+gsl retrieves data you may find useful.
+* `RuntimeDetourManager` contains pretty much any information about instantiated hooks.
+* `PluginUtils` contains information about plugin assemblies and plugins they define.
+* `ModUtils` contains all loaded mods (in a form of dictionary, which makes search more efficient).  
+
+`PluginUtils` and `ModUtils` together allow to link any mod/plugin/assembly to each other.
