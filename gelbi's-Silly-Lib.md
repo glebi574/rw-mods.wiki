@@ -2,23 +2,34 @@
 gsl - dependency with features other mods can use. Beyond that it also makes some changes on its own, which include:
 * Improved exceptions
 * Optimizations of MonoMod methods
+* Logging of local state of stack trace when freezes occur
 * Changelogs available in game  
 
 Remix menu also allows to:
-* Log hooks, references and sprites
+* Log hooks, references, dependency targets, modify and world defs and sprites
+* Generate diff files for latest Rain World versions
+* Check mods' hooks' base methods for changes throughout versions
 * Disable `EpicOnlineServices`
 * Wrap hooks to prevent init failures (and verify native detours)
 * Prevent game updates from disabling mods (requires some setup from user)  
 
 Additionally, `customLogs/gslLog.txt` is produced, which contains mod list(with information about source and plugins and assemblies it defines), messages from gsl and errors with timestamp and source(if applicable).  
 
-This page describes how to use some general features as well as more complex one. Most of other simpler code is only described via xml documentation (and most edge cases - in comments in original code).
+Main code features:
+* Conditions, hooks and other versioning features based on changes in methods between updates.
+* Dynamic assembly patches.
+* Simplified JSON parsing.
+* Custom save file management.
+* Structures that simplify access to specific mod data.
+* Unified conversion to string of MonoMod's definitions and Reflection types.
+
+This page describes how to use some general features as well as more complex ones. Most of other simpler code is only described via xml documentation (and most edge cases - in comments in original code).
 ### Changelogs
 For changelog of your mod to be available in the game, add `changelog.txt` in the directory of your mod and it'd be inserted as a plain text. You don't have to make gsl a requirement, but changelog will be available in game only if gsl is enabled.
 <img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/d7240323-67ef-4bf5-a32d-984df9ae214d" />
 
 ### Versioning features
-gsl introduces multiple features, which allow to track method changes on updates, make hooks rely on base methods staying same, etc. For now these features can only be accessed via code.  
+gsl introduces multiple features, which allow to track method changes on updates, make hooks rely on base methods staying same, etc. These features are accessible via either remix menu or code.  
 * `AssemblyMap.Diff` allows to create `diff` file with all changes to methods, limited by defined parameters.
 * `AssemblyMap.CompareMethod` allows to know state of the definition in comparison of 1 version to another(but generally you wouldn't need to use it directly).
 * `FindChangesForHooks` allows to log base methods of hooks that has changed on updates.  
@@ -27,6 +38,11 @@ gsl introduces multiple features, which allow to track method changes on updates
 * `VersionSpecific.new*` - contains most definitions, so generally it should be enough.
 * `VersionSpecific.New` - should work for any hook, but requires expression that instantiates hook.
 * If neither of previous options work for you, you can use `VersionSpecific.CompareMethod` directly and decide whether to apply hook based on its result.
+
+### AssemblyUtils
+gsl implements `AssemblyUtils`, main purpose of which is to allow preloader patches to patch dynamically loaded assemblies simultaneously.
+* `AddUniversalAssemblyPatch` allows to define patch, that will be applied to all loaded assemblies.
+* `AddPatchForAssembly` allows to define patch that will be applied to assembly with specified name.
 
 ### SavedDataManager
 gsl implements `SavedDataManager`, which generalizes saving and loading data at any stage. This class can be used directly, but to simplify management, abstract classes `BaseSavedDataHandler` and `BaseOIBinder` were created. Following is an example usage:  
@@ -83,6 +99,6 @@ Examples:
 gsl retrieves data you may find useful.
 * `RuntimeDetourManager` contains pretty much any information about instantiated hooks.
 * `PluginUtils` contains information about plugin assemblies and plugins they define.
-* `ModUtils` contains all loaded mods (in a form of dictionary, which makes search more efficient).  
+* `ModUtils` contains all loaded mods (in a form of 2 dictionaries, which makes search more efficient).  
 
 `PluginUtils` and `ModUtils` together allow to link any mod/plugin/assembly to each other.
