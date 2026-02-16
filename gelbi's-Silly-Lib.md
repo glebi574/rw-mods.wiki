@@ -34,7 +34,7 @@ gsl introduces multiple features, which allow to track method changes on updates
 * `AssemblyMap.CompareMethod` allows to know state of the definition in comparison of 1 version to another(but generally you wouldn't need to use it directly).
 * `FindChangesForHooks` allows to log base methods of hooks that has changed on updates.  
 
-`VersionSpecific` class implements methods, that simplify version specific hooks. To use this feature invoke `VersionSpecific.Update` with required rules and use either of the following:
+`VersionSpecific` class implements methods, that simplify version specific hooks, which allow to log warning or prevent hook from being instantiated if base method has changed due to update. To use this feature invoke `VersionSpecific.Update` with required rules and use either of the following:
 * `VersionSpecific.new*` - contains most definitions, so generally it should be enough.
 * `VersionSpecific.New` - should work for any hook, but requires expression that instantiates hook.
 * If neither of previous options work for you, you can use `VersionSpecific.CompareMethod` directly and decide whether to apply hook based on its result.
