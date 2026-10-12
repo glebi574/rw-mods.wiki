@@ -1,27 +1,31 @@
 [Steam workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3552276389)  
 gsl - dependency with features other mods can use. Beyond that it also makes some changes on its own, which include:
-* Improved exceptions
 * Optimizations of MonoMod methods
+* Improved exceptions
 * Logging of local state of stack trace when freezes occur
-* Changelogs available in game  
+* Changelogs available in game
+* Notifications in the main menu  
 
 Remix menu also allows to:
 * Log hooks, references, dependency targets, modify and world defs and sprites
-* Generate diff files for latest Rain World versions
+* Search for unresolved member references and rooms with broken geo
+* Generate diff files for 1.9 Rain World versions
 * Check mods' hooks' base methods for changes throughout versions
 * Disable `EpicOnlineServices`
 * Wrap hooks to prevent init failures (and verify native detours)
+* Wrap plugin init methods to trace otherwise untraceable issues
+* Use alternate main menu
 * Prevent game updates from disabling mods (requires some setup from user)  
 
 Additionally, `customLogs/gslLog.txt` is produced, which contains mod list(with information about source and plugins and assemblies it defines), messages from gsl and errors with timestamp and source(if applicable).  
 
 Main code features:
-* Conditions, hooks and other versioning features based on changes in methods between updates.
-* Dynamic assembly patches.
-* Simplified JSON parsing.
-* Custom save file management.
-* Structures that simplify access to specific mod data.
-* Unified conversion to string of MonoMod's definitions and Reflection types.
+* Conditions, hooks and other versioning features based on changes in methods between updates
+* Dynamic assembly patches
+* Simplified JSON parsing
+* Custom save file management
+* Structures that simplify access to specific mod data
+* Unified conversion to string of MonoMod's definitions and Reflection types
 
 This page describes how to use some general features as well as more complex ones. Most of other simpler code is only described via xml documentation (and most edge cases - in comments in original code).
 ### Changelogs
