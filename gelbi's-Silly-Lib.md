@@ -32,12 +32,13 @@ This page describes how to use some general features as well as more complex one
 ***
 
 ### Contents
-1. [Changelogs](https://github.com/glebi574/rw-mods/wiki/gelbi%27s-Silly-Lib#changelogs)
-2. [Notifications](https://github.com/glebi574/rw-mods/wiki/gelbi%27s-Silly-Lib#notifications)
-3. [Versioning features](https://github.com/glebi574/rw-mods/wiki/gelbi%27s-Silly-Lib#versioning_features)
-4. [AssemblyUtils](https://github.com/glebi574/rw-mods/wiki/gelbi%27s-Silly-Lib#assemblyutils)
-5. [SavedDataManager](https://github.com/glebi574/rw-mods/wiki/gelbi%27s-Silly-Lib#saveddatamanager)
-6. [Structures](https://github.com/glebi574/rw-mods/wiki/gelbi%27s-Silly-Lib#structures)
+1. [Changelogs](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib#changelogs)
+2. [Notifications](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib#notifications)
+3. [gslsetup.txt](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib#gslsetup_txt)
+4. [Versioning features](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib#versioning_features)
+5. [AssemblyUtils](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib#assemblyutils)
+6. [SavedDataManager](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib#saveddatamanager)
+7. [Structures](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib#structures)
 
 ***
 
@@ -68,6 +69,37 @@ If `updateTarget` is defined with `string` value, notification will only be sent
 To reset notifications while testing, go to `..\AppData\LocalLow\Videocult\Rain World\gsl-managed\gelbi\sent-notifications.json` and remove data, that matches notifications you sent.  
 To send notifications via code, use `Notification.AddNotification` and `Notification.AddTemporaryNotification`. Preserved notifications created this way will be assigned their delegates on method invokation.  
 <img width="570" height="352" alt="image" src="https://github.com/user-attachments/assets/af2481f5-0668-4c27-9855-72aaa9e25bcd" />
+
+***
+
+### gslsetup.txt
+You can create `gslsetup.txt` in Rain World's directory, which allows to invoke tools when predetermined method is invoked or with other custom conditions. It expects following syntax:
+* If line is empty or starts with `//`, it's a comment and is not parsed
+* If line is just `ret`, following lines are not processed
+* Any other line must start with valid target, followed with `:`, after which tool names are listed separated by `|`. Spacing surrounding separators doesn't matter, tool names are case-insensitive.  
+Following example will cause `ScanForBrokenMergedmodsRooms` and `ScanForUnresolvedReferences` to be invoked after `RainWorld.OnModsInit` is invoked:
+```
+OnModsInit : sbmmr | sur
+```
+Built-in targets include:
+* `Futile` (invoked after `Futile..ctor`, right after `gslsetup.txt` was read)
+* `PreModsInit`
+* `OnModsInit`
+* `PostModsInit`
+* `RefreshModsLists`
+* `RainWorldGame..ctor`
+Built-in tools include:
+* `lar`, `logreferences` - logs all assemblies each loaded assembly references
+* `lh`, `loghooks` - logs all hooks
+* `ldt`, `logdependencytargets` - logs what mods depend on each enabled mod
+* `sur`, `scanunresolvedreferences` - searches assemblies for unresolved member references
+* `las`, `logsprites` - logs all cached sprites
+* `lmd`, `logmodifydefs` - logs all `\world\modify\` files and their sources
+* `lwd`, `logworlddefs` - logs all `\world\` files and their sources
+* `sbmr`, `scanmodrooms` - searches mods (except base game ones) for rooms with broken geo
+* `sbmmr`, `scanmergedmodsrooms` - searches `mergedmods` for rooms with broken geo
+* `profiler.r`, `profiler.reset` - resets profiler data. Requires `Profiler`
+You can add your own targets and tools via code. See `GSLTools` xml documentation.
 
 ***
 
