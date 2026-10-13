@@ -88,6 +88,7 @@ Built-in targets include:
 * `PostModsInit`
 * `RefreshModsLists`
 * `RainWorldGame..ctor`  
+
 Built-in tools include:
 * `lar`, `logreferences` - logs all assemblies each loaded assembly references
 * `lh`, `loghooks` - logs all hooks
@@ -99,6 +100,7 @@ Built-in tools include:
 * `sbmr`, `scanmodrooms` - searches mods (except base game ones) for rooms with broken geo
 * `sbmmr`, `scanmergedmodsrooms` - searches `mergedmods` for rooms with broken geo
 * `profiler.r`, `profiler.reset` - resets profiler data. Requires `Profiler`  
+
 You can add your own targets and tools via code. See `GSLTools` xml documentation.
 
 ***
