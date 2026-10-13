@@ -28,9 +28,24 @@ Main code features:
 * Unified conversion to string of MonoMod and Reflection members
 
 This page describes how to use some general features as well as more complex ones. Most of other simpler code is only described via xml documentation (and most edge cases - in comments in original code).
+
+***
+
+### Contents
+1. [Changelogs](https://github.com/glebi574/rw-mods/wiki/gelbi%27s-Silly-Lib#changelogs)
+2. [Notifications](https://github.com/glebi574/rw-mods/wiki/gelbi%27s-Silly-Lib#notifications)
+3. [Versioning features](https://github.com/glebi574/rw-mods/wiki/gelbi%27s-Silly-Lib#versioning_features)
+4. [AssemblyUtils](https://github.com/glebi574/rw-mods/wiki/gelbi%27s-Silly-Lib#assemblyutils)
+5. [SavedDataManager](https://github.com/glebi574/rw-mods/wiki/gelbi%27s-Silly-Lib#saveddatamanager)
+6. [Structures](https://github.com/glebi574/rw-mods/wiki/gelbi%27s-Silly-Lib#structures)
+
+***
+
 ### Changelogs
 For changelog of your mod to be available in the game, add `changelog.txt` in the directory of your mod and it'd be inserted as a plain text. You don't have to make gsl a requirement, but changelog will be available in game only if gsl is enabled.
 <img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/d7240323-67ef-4bf5-a32d-984df9ae214d" />
+
+***
 
 ### Notifications
 Notifications are interactive messages, shown in the main menu, which can be created via `notifications.json` or via code. Notifications are preserved and shown to user until they interact with either of notification's buttons. Temporary notifications can be created via code, which are not preserved after game is closed. Additionally, delegates can be provided in code, which will be invoked when user interact with respective button.  
@@ -54,6 +69,8 @@ To reset notifications while testing, go to `..\AppData\LocalLow\Videocult\Rain 
 To send notifications via code, use `Notification.AddNotification` and `Notification.AddTemporaryNotification`. Preserved notifications created this way will be assigned their delegates on method invokation.  
 <img width="570" height="352" alt="image" src="https://github.com/user-attachments/assets/af2481f5-0668-4c27-9855-72aaa9e25bcd" />
 
+***
+
 ### Versioning features
 gsl introduces multiple features, which allow to track method changes on updates, make hooks rely on base methods staying same, etc. These features are accessible via either remix menu or code.  
 * `AssemblyMap.Diff` allows to create `diff` file with all changes to methods, limited by defined parameters.
@@ -65,10 +82,14 @@ gsl introduces multiple features, which allow to track method changes on updates
 * `VersionSpecific.New` - should work for any hook, but requires expression that instantiates hook.
 * If neither of previous options work for you, you can use `VersionSpecific.CompareMethod` directly and decide whether to apply hook based on its result.
 
+***
+
 ### AssemblyUtils
 gsl implements `AssemblyUtils`, main purpose of which is to allow preloader patches to patch dynamically loaded assemblies simultaneously.
 * `AddUniversalAssemblyPatch` allows to define patch, that will be applied to all loaded assemblies.
 * `AddPatchForAssembly` allows to define patch that will be applied to assembly with specified name.
+
+***
 
 ### SavedDataManager
 gsl implements `SavedDataManager`, which generalizes saving and loading data at any stage. This class can be used directly, but to simplify management, abstract classes `BaseSavedDataHandler` and `BaseOIBinder` were created. Following is an example usage:  
@@ -120,6 +141,8 @@ new ExampleOIBinder(exampleHandler, pluginInterface);
 Examples:  
 [GSLSettings](https://github.com/glebi574/rw-mods/blob/2201d88b3e3d96534fa328f2d7ff523ebd6e8fe8/gelbi-silly-lib/preloader%5Bseparate%5D/settings.cs#L27) - [GSLOIBinder](https://github.com/glebi574/rw-mods/blob/2201d88b3e3d96534fa328f2d7ff523ebd6e8fe8/gelbi-silly-lib/main.cs#L140)  
 [RemixSettings](https://github.com/glebi574/rw-mods/blob/2201d88b3e3d96534fa328f2d7ff523ebd6e8fe8/loading-screen/main.cs#L86) - [OIBinder](https://github.com/glebi574/rw-mods/blob/2201d88b3e3d96534fa328f2d7ff523ebd6e8fe8/loading-screen/main.cs#L431)
+
+***
 
 ### Structures
 gsl retrieves data you may find useful.
