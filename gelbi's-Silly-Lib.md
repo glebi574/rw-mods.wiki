@@ -27,6 +27,10 @@ Main code features:
 * Structures that simplify access to specific mod data
 * Unified conversion to string of MonoMod and Reflection members
 
+Other minor fixes:
+* Adds `Location` to some manually loaded assemblies.
+* Prevents BepInEx Harmony patch from attempting to load same patched assembly twice.
+
 This page describes how to use some general features as well as more complex ones. Most of other simpler code is only described via xml documentation (and most edge cases - in comments in original code).
 
 ***
