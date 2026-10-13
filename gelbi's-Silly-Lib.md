@@ -34,7 +34,7 @@ This page describes how to use some general features as well as more complex one
 ### Contents
 1. [Changelogs](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib#changelogs)
 2. [Notifications](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib#notifications)
-3. [gslsetup.txt](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib#gslsetup_txt)
+3. [gslsetup.txt](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib#gslsetuptxt)
 4. [Versioning features](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib#versioning_features)
 5. [AssemblyUtils](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib#assemblyutils)
 6. [SavedDataManager](https://github.com/glebi574/rw-mods/wiki/gelbi's-Silly-Lib#saveddatamanager)
