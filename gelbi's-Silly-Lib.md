@@ -22,15 +22,37 @@ Additionally, `customLogs/gslLog.txt` is produced, which contains mod list(with 
 Main code features:
 * Conditions, hooks and other versioning features based on changes in methods between updates
 * Dynamic assembly patches
-* Simplified JSON parsing
+* Fast JSON parsing and serialization
 * Custom save file management
 * Structures that simplify access to specific mod data
-* Unified conversion to string of MonoMod's definitions and Reflection types
+* Unified conversion to string of MonoMod and Reflection members
 
 This page describes how to use some general features as well as more complex ones. Most of other simpler code is only described via xml documentation (and most edge cases - in comments in original code).
 ### Changelogs
 For changelog of your mod to be available in the game, add `changelog.txt` in the directory of your mod and it'd be inserted as a plain text. You don't have to make gsl a requirement, but changelog will be available in game only if gsl is enabled.
 <img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/d7240323-67ef-4bf5-a32d-984df9ae214d" />
+
+### Notifications
+Notifications are interactive messages, shown in the main menu, which can be created via `notifications.json` or via code. Notifications are preserved and shown to user until they interact with either of notification's buttons. Temporary notifications can be created via code, which are not preserved after game is closed. Additionally, delegates can be provided in code, which will be invoked when user interact with respective button.  
+To send notifications via `notifications.json`, create that file in your mod's directory. It should contain list with objects, each of which has `title` and `message` fields, for example:  
+```json
+[
+  {
+    "title": "notification1",
+    "message": "message"
+  },
+  {
+    "title": "notification2",
+    "message": "message"
+  }
+]
+```
+Each title should be unique within your other notifications, as it's used to determine what notifications user saw or interacted with. You can use `"autosplit": true` to automatically split message into lines, otherwise you'd have to specify new line characters manually (each line should be ~68 characters long). There are 2 notification types besides default one, defined by fields notification has.  
+If `chance` is defined with `float` value in range (0; 1), each time on startup, notification may be sent with that chance (it will be preserved after being sent).  
+If `updateTarget` is defined with `string` value, notification will only be sent when current `modinfo.json` version of your mod is same as that version, while previous recorded version isn't.  
+To reset notifications while testing, go to `..\AppData\LocalLow\Videocult\Rain World\gsl-managed\gelbi\sent-notifications.json` and remove data, that matches notifications you sent.  
+To send notifications via code, use `Notification.AddNotification` and `Notification.AddTemporaryNotification`. Preserved notifications created this way will be assigned their delegates on method invokation.  
+<img width="570" height="352" alt="image" src="https://github.com/user-attachments/assets/af2481f5-0668-4c27-9855-72aaa9e25bcd" />
 
 ### Versioning features
 gsl introduces multiple features, which allow to track method changes on updates, make hooks rely on base methods staying same, etc. These features are accessible via either remix menu or code.  
