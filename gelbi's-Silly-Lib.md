@@ -77,6 +77,7 @@ You can create `gslsetup.txt` in Rain World's directory, which allows to invoke 
 * If line is empty or starts with `//`, it's a comment and is not parsed
 * If line is just `ret`, following lines are not processed
 * Any other line must start with valid target, followed with `:`, after which tool names are listed separated by `|`. Spacing surrounding separators doesn't matter, tool names are case-insensitive.  
+
 Following example will cause `ScanForBrokenMergedmodsRooms` and `ScanForUnresolvedReferences` to be invoked after `RainWorld.OnModsInit` is invoked:
 ```
 OnModsInit : sbmmr | sur
