@@ -8,3 +8,5 @@
 * [SlugSprites API](https://github.com/glebi574/rw-mods/wiki/SlugSprites-API)
 * [SlugSprites Animation API](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Animation-API)
 * [SlugSprites Examples](https://github.com/glebi574/rw-mods/wiki/SlugSprites-Examples)
+
+[Optimize](https://github.com/glebi574/rw-mods/wiki/Optimize)
