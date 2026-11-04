@@ -1,4 +1,3 @@
-# Optimize
 Someone said that guide for optimizing would be helpful, so there you go. Some of these are only applicable in context of Mono runtime, .NET Framework 4.8 and Rain World, and may not behave same way in different context. I could've omitted some things that I consider obvious which may still be important.
 
 May be obvious, but attempting to optimize everything isn't always beneficial considering time is limited (unless that's style in which you write code), so generally you would only attempt to optimize methods, overhead of which actually matters.
